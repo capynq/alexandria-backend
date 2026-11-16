@@ -41,7 +41,7 @@ class MigrationIntegrationTest {
              var rows = statement.executeQuery("SELECT s.login, hs.marked_at AT TIME ZONE 'UTC', h.title, g.name, sub.subject_name, t.login FROM homework_status hs JOIN students s ON s.id=hs.student_id JOIN homework h ON h.id=hs.homework_id JOIN groups g ON g.id=h.group_id JOIN subjects sub ON sub.id=h.subject_id JOIN teachers t ON t.id=h.teacher_id")) {
             assertThat(rows.next()).isTrue();
             assertThat(rows.getString(1)).isEqualTo("student");
-            assertThat(rows.getTimestamp(2).toLocalDateTime().toString()).isEqualTo("2024-01-01T12:00");
+            assertThat(rows.getTimestamp(2).toLocalDateTime()).hasToString("2024-01-01T12:00");
             assertThat(rows.getString(3)).isEqualTo("Task");
             assertThat(rows.getString(4)).isEqualTo("A1");
             assertThat(rows.getString(5)).isEqualTo("Math");

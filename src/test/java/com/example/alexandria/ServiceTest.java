@@ -60,7 +60,8 @@ class ServiceTest {
         service.update(AnnouncementDTO.builder().id(1).title("New").content("Updated").build());
         assertThat(entity.getTitle()).isEqualTo("New");
         assertThat(service.create(AnnouncementDTO.builder().title("News").content("Body").authorId(2).build()).authorId()).isEqualTo(2);
-        assertThatThrownBy(() -> service.create(AnnouncementDTO.builder().title("").build())).isInstanceOf(RuntimeException.class);
+        AnnouncementDTO invalid = AnnouncementDTO.builder().title("").build();
+        assertThatThrownBy(() -> service.create(invalid)).isInstanceOf(RuntimeException.class);
         service.delete(1L);
         verify(repo).delete(entity);
     }
@@ -79,7 +80,8 @@ class ServiceTest {
         service.update(1L, dto);
         assertThat(service.findSchedule(1L).dayOfWeek()).isEqualTo("MONDAY");
         assertThat(service.findSchedules()).hasSize(1);
-        assertThatThrownBy(() -> service.create(ScheduleDTO.builder().build())).isInstanceOf(RuntimeException.class);
+        ScheduleDTO invalid = ScheduleDTO.builder().build();
+        assertThatThrownBy(() -> service.create(invalid)).isInstanceOf(RuntimeException.class);
         service.delete(1L);
         verify(repo).deleteById(1L);
     }
@@ -200,7 +202,8 @@ class ServiceTest {
         verify(teachers).save(teacher);
         service.delete(8L);
         verify(subjects).deleteById(8L);
-        assertThatThrownBy(() -> service.assignSubjectsToTeacher(10L, List.of(8L))).isInstanceOf(RuntimeException.class);
+        List<Long> subjectIds = List.of(8L);
+        assertThatThrownBy(() -> service.assignSubjectsToTeacher(10L, subjectIds)).isInstanceOf(RuntimeException.class);
     }
 
     @Test
@@ -243,7 +246,8 @@ class ServiceTest {
         Student student = Student.builder().id(2).login("student").password(PasswordUtil.hashPassword("secret")).groupName("A1").build();
         when(repo.findByLogin("student")).thenReturn(Optional.of(student));
         assertThat(service.logIn(StudentDTO.builder().login("student").password("secret").build()).id()).isEqualTo(2);
-        assertThatThrownBy(() -> service.logIn(StudentDTO.builder().login("student").password("incorrect").build())).isInstanceOf(RuntimeException.class);
+        StudentDTO wrongPassword = StudentDTO.builder().login("student").password("incorrect").build();
+        assertThatThrownBy(() -> service.logIn(wrongPassword)).isInstanceOf(RuntimeException.class);
     }
 
     @Test
@@ -253,6 +257,7 @@ class ServiceTest {
         Teacher teacher = Teacher.builder().id(3).login("teacher").password(PasswordUtil.hashPassword("secret")).build();
         when(repo.findByLogin("teacher")).thenReturn(Optional.of(teacher));
         assertThat(service.logIn(TeacherDTO.builder().login("teacher").password("secret").build()).id()).isEqualTo(3);
-        assertThatThrownBy(() -> service.logIn(TeacherDTO.builder().login("teacher").password("incorrect").build())).isInstanceOf(RuntimeException.class);
+        TeacherDTO wrongPassword = TeacherDTO.builder().login("teacher").password("incorrect").build();
+        assertThatThrownBy(() -> service.logIn(wrongPassword)).isInstanceOf(RuntimeException.class);
     }
 }
