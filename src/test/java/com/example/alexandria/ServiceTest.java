@@ -27,6 +27,7 @@ import com.example.alexandria.service.SubjectService;
 import com.example.alexandria.service.TeacherService;
 import com.example.alexandria.service.dto.StudentDTO;
 import com.example.alexandria.service.dto.AnnouncementDTO;
+import com.example.alexandria.service.dto.GroupDTO;
 import com.example.alexandria.service.dto.ScheduleDTO;
 import com.example.alexandria.service.dto.SubjectDTO;
 import com.example.alexandria.service.dto.TeacherDTO;
@@ -114,7 +115,7 @@ class ServiceTest {
         StudentDTO dto = StudentDTO.builder().fullName("Student One").login("student").password("secret123").groupName("A1").build();
         when(repo.save(any(Student.class))).thenAnswer(call -> call.getArgument(0));
         assertThat(service.create(dto).login()).isEqualTo("student");
-        verify(groups).create(any(Group.class));
+        verify(groups).create(any(GroupDTO.class));
         Student student = Student.builder().id(2).login("student").password(PasswordUtil.hashPassword("secret123")).build();
         when(repo.findByLogin("student")).thenReturn(Optional.of(student));
         when(repo.findById(2L)).thenReturn(Optional.of(student));
@@ -212,7 +213,7 @@ class ServiceTest {
         when(groups.save(any(Group.class))).thenReturn(group);
         when(teachers.findById(9L)).thenReturn(Optional.of(teacher));
         when(groups.findAllById(List.of(5L))).thenReturn(List.of(group));
-        assertThat(service.create(group).name()).isEqualTo("A1");
+        assertThat(service.create(GroupDTO.builder().name("A1").build()).name()).isEqualTo("A1");
         service.assignGroupsToTeacher(9L, List.of(5L));
         assertThat(teacher.getGroups()).containsExactly(group);
         verify(teachers).save(teacher);
@@ -230,7 +231,7 @@ class ServiceTest {
         assertThat(service.findGroup("A1")).isSameAs(group);
         assertThat(service.findGroup(5L).name()).isEqualTo("A1");
         assertThat(service.findGroups()).hasSize(1);
-        assertThat(service.update(Group.builder().id(5).name("B1").build()).getName()).isEqualTo("B1");
+        assertThat(service.update(GroupDTO.builder().id(5L).name("B1").build()).name()).isEqualTo("B1");
         service.delete(5L);
         verify(repo).deleteById(5L);
     }

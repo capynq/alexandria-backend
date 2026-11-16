@@ -6,6 +6,7 @@ import com.example.alexandria.repository.StudentRepository;
 import com.example.alexandria.repository.entity.Group;
 import com.example.alexandria.repository.entity.Student;
 import com.example.alexandria.security.PasswordUtil;
+import com.example.alexandria.service.dto.GroupDTO;
 import com.example.alexandria.service.dto.StudentDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -77,7 +78,7 @@ public class StudentService {
         String hashedPassword = PasswordUtil.hashPassword(student.password());
         Group group = groupService.findGroup(student.groupName());
         if (group == null) {
-            groupService.create(Group.builder()
+            groupService.create(GroupDTO.builder()
                     .name(student.groupName())
                     .build());
         }

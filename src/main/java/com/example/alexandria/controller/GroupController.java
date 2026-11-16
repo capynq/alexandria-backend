@@ -1,6 +1,5 @@
 package com.example.alexandria.controller;
 
-import com.example.alexandria.repository.entity.Group;
 import com.example.alexandria.service.GroupService;
 import com.example.alexandria.service.dto.GroupDTO;
 import lombok.RequiredArgsConstructor;
@@ -33,7 +32,7 @@ public class GroupController {
     }
 
     @PostMapping("/create")
-    public GroupDTO createGroup(@RequestBody Group group) {
+    public GroupDTO createGroup(@RequestBody GroupDTO group) {
         return groupService.create(group);
     }
 

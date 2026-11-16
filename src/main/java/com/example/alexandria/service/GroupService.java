@@ -44,19 +44,20 @@ public class GroupService {
                 .build();
     }
 
-    public GroupDTO create(Group group) {
-        if (group.getName() == null || group.getName().isBlank() || group.getName().length() > 8) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid group");
+    public GroupDTO create(GroupDTO group) {
+        if (group.name() == null || group.name().isBlank() || group.name().length() > 8) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid group");
         var savedGroup = groupRepository.save(Group.builder()
-                .name(group.getName())
+                .name(group.name())
                 .build());
         return mapGroup(savedGroup);
     }
 
-    public Group update(Group group) {
-        return groupRepository.save(Group.builder()
-                .id(group.getId())
-                .name(group.getName())
+    public GroupDTO update(GroupDTO group) {
+        var savedGroup = groupRepository.save(Group.builder()
+                .id(group.id())
+                .name(group.name())
                 .build());
+        return mapGroup(savedGroup);
     }
 
     @Transactional
