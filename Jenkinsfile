@@ -34,7 +34,7 @@ pipeline {
     }
     post {
         always {
-            junit allowEmptyResults: true, testResults: "build/test-results/**/*.xml"
+            junit allowEmptyResults: true, testResults: "build/test-results/unitTest/*.xml,build/test-results/integrationTest/*.xml"
             archiveArtifacts allowEmptyArchive: true, artifacts: "build/reports/**,build/libs/*.jar"
         }
     }
