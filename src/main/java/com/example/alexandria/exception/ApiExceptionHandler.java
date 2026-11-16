@@ -15,24 +15,25 @@ import java.util.NoSuchElementException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
+    private static final String ERROR_KEY = "error";
     @ExceptionHandler(ResponseStatusException.class)
     ResponseEntity<Map<String, String>> status(ResponseStatusException ex) {
-        return ResponseEntity.status(ex.getStatusCode()).body(Map.of("error", ex.getReason() == null ? "Request failed" : ex.getReason()));
+        return ResponseEntity.status(ex.getStatusCode()).body(Map.of(ERROR_KEY, ex.getReason() == null ? "Request failed" : ex.getReason()));
     }
     @ExceptionHandler({IllegalArgumentException.class, DateTimeParseException.class, HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class, MissingServletRequestParameterException.class})
     ResponseEntity<Map<String, String>> badRequest(Exception ex) {
-        return ResponseEntity.badRequest().body(Map.of("error", "Invalid request"));
+        return ResponseEntity.badRequest().body(Map.of(ERROR_KEY, "Invalid request"));
     }
     @ExceptionHandler({NoSuchElementException.class, UserNotFoundException.class})
     ResponseEntity<Map<String, String>> notFound(Exception ex) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "Resource not found"));
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(ERROR_KEY, "Resource not found"));
     }
     @ExceptionHandler(DataIntegrityViolationException.class)
     ResponseEntity<Map<String, String>> conflict(Exception ex) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", "Request conflicts with existing data"));
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of(ERROR_KEY, "Request conflicts with existing data"));
     }
     @ExceptionHandler(Exception.class)
     ResponseEntity<Map<String, String>> internal(Exception ex) {
-        return ResponseEntity.internalServerError().body(Map.of("error", "Internal server error"));
+        return ResponseEntity.internalServerError().body(Map.of(ERROR_KEY, "Internal server error"));
     }
 }
