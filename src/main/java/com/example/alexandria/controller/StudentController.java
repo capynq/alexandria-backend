@@ -1,8 +1,5 @@
 package com.example.alexandria.controller;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.server.ResponseStatusException;
-
 import com.example.alexandria.service.dto.StudentDTO;
 import com.example.alexandria.service.StudentService;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +12,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -27,8 +23,7 @@ public class StudentController {
     private final StudentService studentService;
 
     @GetMapping
-    public List<StudentDTO> getStudents(@RequestParam(required = false) String password) {
-        if (password != null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Password query parameter is not supported");
+    public List<StudentDTO> getStudents() {
         return studentService.findStudents();
     }
 

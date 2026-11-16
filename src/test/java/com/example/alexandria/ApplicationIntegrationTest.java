@@ -166,11 +166,10 @@ class ApplicationIntegrationTest {
     }
 
     @Test
-    void corsAllowsConfiguredOriginAndRejectsOthersAndPasswordQueries() throws Exception {
+    void corsAllowsConfiguredOriginAndRejectsOthers() throws Exception {
         mvc.perform(options("/api/students").header("Origin", "http://localhost:3000").header("Access-Control-Request-Method", "GET"))
                 .andExpect(status().isOk()).andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:3000"));
         mvc.perform(options("/api/students").header("Origin", "https://untrusted.example").header("Access-Control-Request-Method", "GET"))
                 .andExpect(status().isForbidden());
-        mvc.perform(get("/api/students").param("password", "secret123")).andExpect(status().isBadRequest());
     }
 }

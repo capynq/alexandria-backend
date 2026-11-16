@@ -34,4 +34,4 @@ The Jenkins pipeline can optionally run Sonar with `SONAR_URL` and `SONAR_CREDEN
 
 Request fields retain snake_case names. The examples cover creation, retrieval and idempotent homework completion. Passwords are accepted for create and login but omitted from responses. Credential verification does not issue a token or session, and endpoint authorization is not implemented. Do not expose this service to untrusted networks without adding authorization.
 
-Browser access defaults to the origin `http://localhost:3000`. Set `APP_CORS_ALLOWED_ORIGINS` to a comma-separated list of explicitly trusted origins for another frontend. `GET /api/students` returns an unfiltered list and rejects a `password` query parameter; submit credentials in the login request body.
+Browser access defaults to the origin `http://localhost:3000`. Set `APP_CORS_ALLOWED_ORIGINS` to a comma-separated list of explicitly trusted origins for another frontend. `GET /api/students` returns an unfiltered list; submit credentials in the login request body.
