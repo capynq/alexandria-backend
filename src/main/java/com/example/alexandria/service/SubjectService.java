@@ -70,7 +70,9 @@ public class SubjectService {
         teacher.setSubjects(subjects);
         teacherRepository.save(teacher);
     }
+
     private void validate(SubjectDTO subject) {
-        if (subject.subjectName() == null || subject.subjectName().isBlank() || subject.subjectName().length() > 80) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid subject");
+        if (subject.subjectName() == null || subject.subjectName().isBlank() || subject.subjectName().length() > 80)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid subject");
     }
 }

@@ -230,6 +230,20 @@ class HomeworkServiceTest {
     }
 
     @Test
+    void findHomeworkMapsGroupId() {
+        when(homeworkRepository.findHomeworkById(4L)).thenReturn(Optional.of(storedHomework()));
+
+        assertThat(service.findHomework(4).groupId()).isEqualTo(5);
+    }
+
+    @Test
+    void findHomeworkMapsDeadline() {
+        when(homeworkRepository.findHomeworkById(4L)).thenReturn(Optional.of(storedHomework()));
+
+        assertThat(service.findHomework(4).deadline()).isEqualTo("2030-01-01T00:00:00Z");
+    }
+
+    @Test
     void findHomeworksMapsEveryStoredHomework() {
         when(homeworkRepository.findAll()).thenReturn(List.of(storedHomework(), storedHomework()));
 
