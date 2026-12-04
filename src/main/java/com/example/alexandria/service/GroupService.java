@@ -1,5 +1,8 @@
 package com.example.alexandria.service;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
 
 import com.example.alexandria.repository.entity.Group;
 import com.example.alexandria.repository.GroupRepository;
@@ -25,7 +28,7 @@ public class GroupService {
     public GroupDTO findGroup(Long id) {
         return groupRepository.findGroupById(id)
                 .map(this::mapGroup)
-                .orElse(null);
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Group not found"));
     }
 
     public List<GroupDTO> findGroups() {
@@ -41,24 +44,29 @@ public class GroupService {
                 .build();
     }
 
-    public GroupDTO create(Group group) {
+    public GroupDTO create(GroupDTO group) {
+        if (group.name() == null || group.name().isBlank() || group.name().length() > 8) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid group");
         var savedGroup = groupRepository.save(Group.builder()
-                .name(group.getName())
+                .name(group.name())
                 .build());
         return mapGroup(savedGroup);
     }
 
-    public Group update(Group group) {
-        return groupRepository.save(Group.builder()
-                .id(group.getId())
-                .name(group.getName())
+    public GroupDTO update(GroupDTO group) {
+        var savedGroup = groupRepository.save(Group.builder()
+                .id(group.id())
+                .name(group.name())
                 .build());
+        return mapGroup(savedGroup);
     }
 
     @Transactional
     public void assignGroupsToTeacher(long teacherId, List<Long> groupIds) {
-        var teacher = teacherRepository.findById(teacherId).orElseThrow(() -> new RuntimeException("Teacher not found"));
+        var teacher = teacherRepository.findById(teacherId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Teacher not found"));
         List<Group> groups = groupRepository.findAllById(groupIds);
+        if (groups.size() != groupIds.stream().distinct().count()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Group not found");
+        }
         teacher.setGroups(groups);
         teacherRepository.save(teacher);
 

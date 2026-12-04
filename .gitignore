@@ -1,6 +1,10 @@
-# Compiled class file
+.gradle/
+build/
+bin/
+.idea/
 *.class
-.idea
-# Log file
 *.log
-
+.env
+.env.*
+!.env.example
+.sonar/
